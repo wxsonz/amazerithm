@@ -2,6 +2,9 @@
 A machine that draws mazes and races the ways to solve them, for 42 peers
 working on A-Maze-ing. It explains in words and pictures, never in code.
 
+![Two mazes in one 3D picture, three bots racing on each, with the rack
+of cards below](.github/preview.png)
+
 Get it: `git clone https://github.com/wxsonz/amazerithm`
 Start it: `./amazerithm` (Linux and macOS). It builds the page, serves it
 on this machine only and shows it in a window. Nothing has to be installed
