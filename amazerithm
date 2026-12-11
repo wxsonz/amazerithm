@@ -1,0 +1,157 @@
+#!/bin/sh
+# amazerithm: starts the page on this machine and shows it in a window.
+# Usage: ./amazerithm [port]
+#
+# The page is built and served by Node 26. A machine that has it uses its
+# own. On any other, a private copy is fetched into .tools/, inside this
+# folder: nothing is installed outside it, and deleting .tools/ undoes it.
+
+set -eu
+
+NODE_MAJOR=26
+NODE_VERSION=v26.10.0
+NODE_SITE=https://nodejs.org/dist
+
+say()
+{
+	printf 'amazerithm: %s\n' "$*"
+}
+
+refuse()
+{
+	printf 'amazerithm: %s\n' "$*" >&2
+	exit 1
+}
+
+# True when the node on the PATH is new enough and brings npm with it.
+has_node()
+{
+	command -v node >/dev/null 2>&1 || return 1
+	command -v npm >/dev/null 2>&1 || return 1
+	major=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null) \
+		|| return 1
+	[ "$major" -ge "$NODE_MAJOR" ]
+}
+
+# Sets `build`, the name nodejs.org gives its Node for this machine, and
+# `sum`, the sha256 of that archive. The sums are written here, not
+# fetched: a download that differs from them is thrown away.
+node_build()
+{
+	case "$(uname -s)-$(uname -m)" in
+		Linux-x86_64)
+			build=linux-x64
+			sum=cb5c9ce9c80d7b8821e3a258543c71b939138cf17c74d5cc44bbe85d6dbc5ad8
+			;;
+		Linux-aarch64 | Linux-arm64)
+			build=linux-arm64
+			sum=423a41bff8e2a2fa15e702fefe2919ef95823b2378744daccb8439302534b44f
+			;;
+		Darwin-x86_64)
+			build=darwin-x64
+			sum=ebbe9ab9b58ad6bb54390d6e2c862c1afa7d4475fb7e8ae8146acde211bf70df
+			;;
+		Darwin-arm64)
+			build=darwin-arm64
+			sum=751fdf7439f115d87ee2a8f3f18c065b6151852068e3e666ac60ac2996f75ac9
+			;;
+		*)
+			refuse "There is no ready-made Node for this machine" \
+				"($(uname -s) $(uname -m))." \
+				"Install Node $NODE_MAJOR or newer, then start again."
+			;;
+	esac
+}
+
+# fetch <address> <file>
+fetch()
+{
+	if command -v curl >/dev/null 2>&1
+	then
+		curl -fL --progress-bar -o "$2" "$1"
+	elif command -v wget >/dev/null 2>&1
+	then
+		wget -q -O "$2" "$1"
+	else
+		refuse "Neither curl nor wget is here to fetch Node with." \
+			"Install Node $NODE_MAJOR or newer, then start again."
+	fi
+}
+
+# Prints the sha256 of a file.
+sum_of()
+{
+	if command -v sha256sum >/dev/null 2>&1
+	then
+		sha256sum "$1" | cut -d ' ' -f 1
+	elif command -v shasum >/dev/null 2>&1
+	then
+		shasum -a 256 "$1" | cut -d ' ' -f 1
+	else
+		refuse "Neither sha256sum nor shasum is here, so a download" \
+			"cannot be checked. Install Node $NODE_MAJOR or newer," \
+			"then start again."
+	fi
+}
+
+# Puts a private Node on the PATH, fetching it the first time.
+private_node()
+{
+	node_build
+	folder=".tools/node-$NODE_VERSION-$build"
+	archive="$folder.tar.gz"
+	if [ ! -x "$folder/bin/node" ]
+	then
+		say "Node $NODE_MAJOR is not on this machine. Fetching a private" \
+			"copy into .tools/ (a 60 MB download, 160 MB once unpacked)." \
+			"Nothing is installed outside this folder."
+		mkdir -p .tools
+		if ! fetch "$NODE_SITE/$NODE_VERSION/node-$NODE_VERSION-$build.tar.gz" \
+			"$archive"
+		then
+			rm -f "$archive"
+			refuse "Node could not be fetched. Check the network and" \
+				"start again, or install Node $NODE_MAJOR or newer."
+		fi
+		found=$(sum_of "$archive")
+		if [ "$found" != "$sum" ]
+		then
+			rm -f "$archive"
+			refuse "What was fetched is not the Node that was expected," \
+				"so it was thrown away. Start again, or install" \
+				"Node $NODE_MAJOR or newer."
+		fi
+		rm -rf "$folder.part"
+		mkdir "$folder.part"
+		tar -xzf "$archive" -C "$folder.part" --strip-components 1
+		# the headers for building add-ons are a third of it, and unused
+		rm -rf "$archive" "$folder.part/include"
+		mv "$folder.part" "$folder"
+	fi
+	PATH="$PWD/$folder/bin:$PATH"
+	export PATH
+	has_node || refuse "The fetched Node does not run on this machine." \
+		"Install Node $NODE_MAJOR or newer, then start again."
+}
+
+CDPATH='' cd -- "$(dirname -- "$0")"
+
+# 1. Node: this machine's own, or a private one
+has_node || private_node
+
+# 2. the build tools, when they are missing or the lockfile has changed
+if [ ! -f node_modules/.package-lock.json ] \
+	|| [ package-lock.json -nt node_modules/.package-lock.json ]
+then
+	say "Fetching the build tools."
+	npm ci --no-audit --no-fund --loglevel=error >/dev/null \
+		|| refuse "The build tools could not be fetched." \
+			"Check the network and start again."
+fi
+
+# 3. the page, built from what is in this folder now
+say "Building the page."
+node tools/build_ui.ts || refuse "The page did not build."
+
+# 4. serve it and show it; Ctrl-C stops it
+exec node tools/serve.ts --open "$@"

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Refuses a commit message that carries a signature line (AGENTS.md, rule 4):
+# a co-author trailer or a "generated with" line.
+
+if grep -qiE '^[[:space:]]*co-authored-by:|generated (with|by)|^[[:space:]]*signed-off-by:.*noreply' "$1"
+then
+	echo "commit refused: the message carries a signature line." >&2
+	echo "Remove the co-author or 'generated with' line and commit again." >&2
+	exit 1
+fi
+exit 0

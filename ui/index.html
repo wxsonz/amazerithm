@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazerithm</title>
+<meta name="description" content="Watch mazes being drawn, then race the ways to solve them.">
+<meta name="color-scheme" content="light dark">
+<script>
+	/* the look the visitor chose, on the page before the first paint;
+	   ui/settings checks the words and keeps them */
+	(function ()
+	{
+		var root = document.documentElement;
+		var names = ["palette", "casing", "scanlines", "hints"];
+		for (var at = 0; at < names.length; at++)
+		{
+			var stored = null;
+			try { stored = localStorage.getItem("amazerithm." + names[at]); }
+			catch (e) {}
+			if (stored)
+				root.dataset[names[at]] = stored;
+		}
+		if (!root.dataset.casing
+			&& matchMedia("(prefers-color-scheme: dark)").matches)
+			root.dataset.casing = "charcoal";
+	})();
+</script>
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+
+<header class="top">
+	<div class="brand">
+		<span class="stripes" aria-hidden="true"></span>
+		<h1>Amazerithm</h1>
+		<p>Mazes drawn and solved in front of you</p>
+	</div>
+	<div class="keys" role="toolbar" aria-label="Controls">
+		<button type="button" id="seed">New maze</button>
+		<button type="button" id="view">Top view</button>
+		<button type="button" id="output" aria-pressed="false">Output
+			file</button>
+		<button type="button" id="file">Your maze</button>
+		<button type="button" id="code">Your code</button>
+		<button type="button" id="clear">Eject all</button>
+		<button type="button" id="settings">Settings</button>
+		<button type="button" id="help">Help</button>
+	</div>
+</header>
+
+<main class="stage">
+	<div class="show">
+		<div id="screen" class="monitor" data-count="1">
+			<canvas id="picture" tabindex="0" aria-label="The maps, in 3D.
+				Drag to turn them, scroll to zoom."></canvas>
+			<div id="tags" class="tags"></div>
+			<div id="legend" class="legend" aria-label="The maps on the
+				screen" hidden></div>
+			<p id="hint" class="hint" role="status"></p>
+			<div class="dock" role="toolbar" aria-label="Maps">
+				<button type="button" id="all" aria-pressed="false"
+					hidden>Every map</button>
+				<button type="button" id="add">Add a map</button>
+				<button type="button" id="words" aria-pressed="false"
+					hidden>Hide the words</button>
+			</div>
+			<div id="hexview" class="hexview" aria-label="The output file"
+				hidden></div>
+			<p id="no-webgl" class="no-webgl" hidden>This page draws the maze
+				with WebGL 2, and this browser does not offer it. A current
+				Firefox, Chrome or Safari will show it.</p>
+		</div>
+		<div id="transport" class="transport" role="toolbar"
+			aria-label="The show"></div>
+	</div>
+	<aside class="side">
+		<section id="reader" class="reader" aria-label="About a card"
+			aria-live="polite"></section>
+	</aside>
+</main>
+
+<footer class="bottom">
+	<nav id="drawer" class="drawer" aria-label="Maps, bots and chips"></nav>
+</footer>
+
+<dialog id="file-box" class="file-box" aria-labelledby="file-title">
+	<h2 id="file-title">Your maze</h2>
+	<p>Paste the output file your program wrote, or pick it. The maze goes
+		on the screen and is held against the subject. Nothing leaves this
+		page.</p>
+	<textarea id="file-text" rows="9" spellcheck="false"
+		aria-label="The output file, as text"></textarea>
+	<input type="file" id="file-pick" aria-label="Pick the output file">
+	<p id="file-refused" class="refused" role="alert"></p>
+	<form method="dialog">
+		<button type="button" id="file-load" class="go">Show it</button>
+		<button value="close">Close</button>
+	</form>
+</dialog>
+
+<dialog id="code-box" class="file-box code-box" aria-labelledby="code-title">
+	<h2 id="code-title">Your code</h2>
+	<p>Pick the Python files of your project. The page names the method each
+		part looks like and says where it saw it. The files are read here, in
+		your browser: nothing is sent anywhere, and no code is shown.</p>
+	<input type="file" id="code-pick" accept=".py,text/x-python" multiple
+		aria-label="Pick your Python files">
+	<p id="code-refused" class="refused" role="alert"></p>
+	<div id="code-report" class="report" aria-live="polite"></div>
+	<form method="dialog">
+		<button value="close">Close</button>
+	</form>
+</dialog>
+
+<dialog id="welcome" aria-labelledby="welcome-title">
+	<span class="stripes" aria-hidden="true"></span>
+	<h2 id="welcome-title">Amazerithm</h2>
+	<p>Watch a maze being drawn, then race the ways to solve it.</p>
+	<ol>
+		<li>Load a map from the rack.</li>
+		<li>Load a bot. Then another, and they race.</li>
+		<li>Load a chip to change the map: the 42, or loops.</li>
+	</ol>
+	<p>A card you loaded comes out when you press it again. The <b>?</b>
+		beside a card tells you about it without loading it.</p>
+	<p>Drag the screen to turn the maze. Scroll to zoom. Drag the entry or
+		the exit to move it.</p>
+	<p>Drop a map beside the one on the screen and both are there, up to
+		four. The card beside the screen lists how its method works; the
+		step being done is lit.</p>
+	<form method="dialog">
+		<button value="on" class="go">Start</button>
+		<button value="off">Skip the hints</button>
+	</form>
+</dialog>
+
+<dialog id="settings-box" aria-labelledby="settings-title">
+	<h2 id="settings-title">Settings</h2>
+	<div id="settings-body" class="settings"></div>
+	<form method="dialog">
+		<button class="go">Done</button>
+	</form>
+</dialog>
+
+<p id="offer" class="offer" hidden></p>
+
+<script type="module" src="ui.js"></script>
+</body>
+</html>

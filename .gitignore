@@ -1,0 +1,9 @@
+# Installed and built files (SHAPE-7).
+node_modules/
+dist/
+
+# The 42 subject is 42's document, not part of this project.
+*.subject.pdf
+
+# A private Node fetched by ./amazerithm on a machine that has none.
+.tools/

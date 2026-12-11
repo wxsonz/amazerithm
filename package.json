@@ -1,0 +1,27 @@
+{
+	"name": "amazerithm",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=26"
+	},
+	"imports": {
+		"#shared": "./shared/index.ts",
+		"#lib": "./lib/index.ts",
+		"#catalog": "./catalog/index.ts",
+		"#core/*": "./core/*/index.ts",
+		"#ui/*": "./ui/*/index.ts"
+	},
+	"scripts": {
+		"build": "node tools/build_ui.ts",
+		"start": "npm run build && node tools/serve.ts",
+		"test": "node --test \"tests/**/*.test.ts\"",
+		"check": "tsc --noEmit -p . && npm run build && npm test",
+		"prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
+	},
+	"devDependencies": {
+		"@types/node": "26.6.6",
+		"esbuild": "0.28.2",
+		"typescript": "7.0.2"
+	}
+}

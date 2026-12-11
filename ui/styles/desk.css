@@ -1,0 +1,2181 @@
+/* ui/styles/desk.css: one bulky machine from the days of cassettes, with a
+   dark screen in it. The screen shows the maze as a laser grid and looks the
+   same day and night; only the casing changes colour. */
+
+@font-face
+{
+	font-family: "Oxanium";
+	src: url("fonts/oxanium.woff2") format("woff2");
+	font-weight: 200 800;
+	font-display: swap;
+}
+
+@font-face
+{
+	font-family: "IBM Plex Sans";
+	src: url("fonts/plex-sans.woff2") format("woff2");
+	font-weight: 100 700;
+	font-display: swap;
+}
+
+:root
+{
+	/* text on the card panel and the text strip, whatever the palette */
+	--tube: #0b0a10;
+	--glow: #ffb648;
+	--glow-2: #a8977a;
+	--alarm: #ff5d4d;
+	/* the shells of the cards, the same on every casing */
+	--shell: #2f2d2a;
+	--shell-ink: #efeadd;
+	--label: #ece6d6;
+	--label-ink: #1e1c19;
+	/* the three stripes, and the one colour that means "go" */
+	--stripe-1: #d93a26;
+	--stripe-2: #ef7d1a;
+	--stripe-3: #f0bd2b;
+	--go: #ef7d1a;
+	--legend: "Oxanium", "Eurostile", "Bank Gothic", "Trebuchet MS", sans-serif;
+	--text: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---- the screen palettes (ui/settings lists the same ids). The scene
+   reads the first six; --bot-1 to --bot-4 are the colours of the bots;
+   --hud is the text drawn over the screen. A palette is also set on its own
+   button in the settings, which is how the button shows a sample of it. */
+
+:root, [data-palette="steel"]
+{
+	--screen: #090b10;
+	--grid: #2c3548;
+	--wall: #93a1bd;
+	--frame: #ff7a1a;
+	--chip: #ffb000;
+	--beam: #ffffff;
+	--hud: #ffb648;
+	--bot-1: #35d7ff;
+	--bot-2: #ff5fa8;
+	--bot-3: #b4f03c;
+	--bot-4: #ffd23f;
+}
+
+[data-palette="laser"]
+{
+	--screen: #07060f;
+	--grid: #4b38b0;
+	--wall: #7d70ff;
+	--frame: #ff7a1a;
+	--chip: #ffb000;
+	--beam: #f4f1e8;
+	--hud: #ffb648;
+	--bot-1: #2ee6ff;
+	--bot-2: #ff4fc3;
+	--bot-3: #b6ff3c;
+	--bot-4: #ffe14a;
+}
+
+[data-palette="phosphor"]
+{
+	--screen: #030a06;
+	--grid: #14532f;
+	--wall: #35c46f;
+	--frame: #c8ffd9;
+	--chip: #f2ff7a;
+	--beam: #ffffff;
+	--hud: #7dffa8;
+	--bot-1: #ffb000;
+	--bot-2: #ff6fa3;
+	--bot-3: #5ce1ff;
+	--bot-4: #b99cff;
+}
+
+[data-palette="amber"]
+{
+	--screen: #0b0603;
+	--grid: #5a3208;
+	--wall: #d98a1f;
+	--frame: #ffe0a0;
+	--chip: #ff5d4d;
+	--beam: #fff6e0;
+	--hud: #ffb648;
+	--bot-1: #49e3ff;
+	--bot-2: #7dff7a;
+	--bot-3: #ff6ad5;
+	--bot-4: #a99bff;
+}
+
+[data-palette="blueprint"]
+{
+	--screen: #030915;
+	--grid: #143d7d;
+	--wall: #3c8dff;
+	--frame: #a9e8ff;
+	--chip: #ffd23f;
+	--beam: #ffffff;
+	--hud: #a9e8ff;
+	--bot-1: #ff8a1f;
+	--bot-2: #ff5fa8;
+	--bot-3: #9dff5c;
+	--bot-4: #ffe76a;
+}
+
+/* ---- the casings (ui/settings lists the same ids) */
+
+:root, [data-casing="putty"]
+{
+	--case: #d5cfc0;
+	--case-hi: #e6e1d5;
+	--case-lo: #b7b09f;
+	--ink: #1e1c19;
+	--ink-2: #595347;
+	--key: #2f2d2a;
+	--key-hi: #47443f;
+	--key-ink: #efeadd;
+	--wanted: #c2311f;
+	color-scheme: light;
+}
+
+[data-casing="platinum"]
+{
+	--case: #c8ccd0;
+	--case-hi: #dde0e3;
+	--case-lo: #a6acb2;
+	--ink: #1a1c1f;
+	--ink-2: #4d535a;
+	--key: #2b2d31;
+	--key-hi: #44474d;
+	--key-ink: #eceef0;
+	--wanted: #c2311f;
+	color-scheme: light;
+}
+
+[data-casing="olive"]
+{
+	--case: #666a50;
+	--case-hi: #777b5f;
+	--case-lo: #4a4d39;
+	--ink: #f1eeda;
+	--ink-2: #d2ceb2;
+	--key: #24251d;
+	--key-hi: #3a3b30;
+	--key-ink: #f1eeda;
+	--wanted: #ffc46b;
+	color-scheme: dark;
+}
+
+[data-casing="charcoal"]
+{
+	--case: #1c1b1f;
+	--case-hi: #29282d;
+	--case-lo: #0f0e11;
+	--ink: #e8e3d7;
+	--ink-2: #a39d90;
+	--key: #37363d;
+	--key-hi: #4b4a52;
+	--key-ink: #efeadd;
+	--wanted: #ff8a5c;
+	color-scheme: dark;
+}
+
+*, *::before, *::after
+{
+	box-sizing: border-box;
+}
+
+/* `hidden` always wins, whatever display a class sets */
+[hidden]
+{
+	display: none !important;
+}
+
+html, body
+{
+	height: 100%;
+	margin: 0;
+}
+
+body
+{
+	display: grid;
+	/* one column no wider than the window, however many cards the rack has */
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	overflow: hidden;
+	background: var(--case);
+	color: var(--ink);
+	font: 16px/1.45 var(--text);
+}
+
+h1, h2, h3, p, ol, dl, dd
+{
+	margin: 0;
+	padding: 0;
+}
+
+button, select
+{
+	font: inherit;
+	color: inherit;
+}
+
+:focus-visible
+{
+	outline: 2px solid var(--go);
+	outline-offset: 2px;
+}
+
+/* the three stripes: on the name plate and on the welcome card */
+.stripes
+{
+	display: block;
+	width: 46px;
+	height: 22px;
+	background: linear-gradient(90deg, var(--stripe-1) 0 33.4%,
+		var(--stripe-2) 33.4% 66.7%, var(--stripe-3) 66.7%);
+	transform: skewX(-24deg);
+}
+
+/* ---- the top of the casing: the name plate and the keys */
+
+.top
+{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	padding: 10px 18px;
+	border-bottom: 2px solid var(--case-lo);
+	box-shadow: 0 1px 0 var(--case-hi);
+}
+
+.brand
+{
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.brand h1
+{
+	font: 800 1.45rem/1 var(--legend);
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.brand p
+{
+	color: var(--ink-2);
+	font-size: 0.9rem;
+}
+
+.keys
+{
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 6px 7px 8px;
+	border-radius: 5px;
+	background: var(--case-lo);
+	box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+.keys button, .transport button, .transport select, dialog form button,
+.reader button
+{
+	padding: 7px 12px 6px;
+	border: 0;
+	border-radius: 3px;
+	background: linear-gradient(var(--key-hi), var(--key) 45%);
+	color: var(--key-ink);
+	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.6);
+	font: 600 0.78rem/1.2 var(--legend);
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.keys button:hover, .transport button:hover, .transport select:hover,
+dialog form button:hover, .reader button:hover
+{
+	filter: brightness(1.18);
+}
+
+.keys button:active, .transport button:active, dialog form button:active,
+.reader button:active
+{
+	transform: translateY(2px);
+	box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.keys button[aria-pressed="true"]
+{
+	background: linear-gradient(#ffa040, var(--go) 45%);
+	color: #1e1408;
+}
+
+.keys button:disabled, .transport button:disabled
+{
+	opacity: 0.38;
+	cursor: default;
+	filter: none;
+}
+
+.transport button.go, dialog form button.go, .reader button.go
+{
+	background: linear-gradient(#ffa040, var(--go) 45%);
+	color: #1e1408;
+}
+
+.pace
+{
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding-left: 5px;
+	color: var(--ink);
+	font: 600 0.72rem/1 var(--legend);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+/* ---- the screen, the keys that run it, and the panel beside it */
+
+.stage
+{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 340px;
+	gap: 14px;
+	min-height: 0;
+	padding: 14px 18px 10px;
+}
+
+.show
+{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr) auto;
+	gap: 10px;
+	min-height: 0;
+}
+
+/* the one screen: every map is in its picture */
+.monitor
+{
+	position: relative;
+	min-height: 0;
+	padding: 9px;
+	border-radius: 16px;
+	background: #050409;
+	box-shadow: 0 0 0 2px var(--case-lo), 0 2px 0 3px var(--case-hi);
+}
+
+.monitor canvas
+{
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 9px;
+	background: var(--screen);
+	cursor: grab;
+	touch-action: none;
+}
+
+.monitor canvas:active
+{
+	cursor: grabbing;
+}
+
+/* the glass over the picture: faint scan lines, darker towards the rim */
+.monitor::after
+{
+	content: "";
+	position: absolute;
+	inset: 9px;
+	border-radius: 9px;
+	background:
+		repeating-linear-gradient(rgba(0, 0, 0, 0.13) 0 1px,
+			transparent 1px 3px),
+		radial-gradient(ellipse at center, transparent 62%,
+			rgba(0, 0, 0, 0.42));
+	pointer-events: none;
+}
+
+:root[data-scanlines="off"] .monitor::after
+{
+	background: radial-gradient(ellipse at center, transparent 62%,
+		rgba(0, 0, 0, 0.42));
+}
+
+/* with several maps: the number of each, over its corner in the picture */
+.tags
+{
+	position: absolute;
+	top: 9px;
+	left: 9px;
+	z-index: 1;
+	width: 0;
+	height: 0;
+}
+
+.tags button, .legend h3 b
+{
+	display: grid;
+	place-content: center;
+	width: 24px;
+	height: 24px;
+	border: 0;
+	border-radius: 3px;
+	background: var(--hud);
+	color: var(--screen);
+	font: 800 0.86rem/1 var(--legend);
+}
+
+.tags button
+{
+	position: absolute;
+	top: -34px;
+	left: -12px;
+	cursor: pointer;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.tags button.picked, .legend .picked h3 b
+{
+	background: var(--go);
+	color: #1e1408;
+}
+
+/* what is written about each map, down the left of the screen: its name,
+   how it stands against the subject, and its race */
+.legend
+{
+	position: absolute;
+	top: 19px;
+	bottom: 19px;
+	left: 19px;
+	z-index: 1;
+	display: grid;
+	align-content: start;
+	gap: 8px;
+	width: min(310px, 40%);
+	padding-right: 4px;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in srgb, var(--hud) 45%, transparent)
+		transparent;
+	color: var(--hud);
+	font: 500 0.84rem/1.3 var(--legend);
+	letter-spacing: 0.03em;
+}
+
+.legend[hidden]
+{
+	display: none;
+}
+
+.legend section
+{
+	display: grid;
+	gap: 6px;
+	padding: 8px 10px 9px;
+	border-left: 2px solid color-mix(in srgb, var(--hud) 45%, transparent);
+	background: color-mix(in srgb, var(--screen) 82%, transparent);
+}
+
+.legend.many section
+{
+	cursor: pointer;
+}
+
+.legend .picked
+{
+	border-left-color: var(--go);
+	background: color-mix(in srgb, var(--go) 9%,
+		color-mix(in srgb, var(--screen) 88%, transparent));
+}
+
+.legend section > div:empty
+{
+	display: none;
+}
+
+.legend h3
+{
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	font: 700 0.84rem/1.2 var(--legend);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.legend h3 span
+{
+	flex: 1;
+	min-width: 0;
+}
+
+.legend:not(.many) h3 b
+{
+	display: none;
+}
+
+.legend button
+{
+	flex: none;
+	display: grid;
+	place-content: center;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 1px solid color-mix(in srgb, var(--hud) 45%, transparent);
+	border-radius: 2px;
+	background: none;
+	color: var(--hud);
+	font: 600 1rem/1 var(--legend);
+	cursor: pointer;
+}
+
+.legend button:hover
+{
+	border-color: var(--alarm);
+	color: var(--alarm);
+}
+
+/* the verdict on a maze: one row for each mode of the subject */
+.verdicts
+{
+	display: grid;
+	gap: 4px;
+	margin: 0;
+	font-size: 0.8rem;
+}
+
+.verdicts[hidden]
+{
+	display: none;
+}
+
+.verdicts dt
+{
+	display: inline;
+	margin-right: 6px;
+	opacity: 0.75;
+}
+
+.verdicts dd
+{
+	display: inline;
+	margin: 0;
+}
+
+.verdicts b
+{
+	margin-right: 5px;
+	padding: 0 5px;
+	border-radius: 2px;
+	background: #2f8f55;
+	color: #f2fff5;
+	font-weight: 700;
+	font-size: 0.7rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.verdicts [data-fits="false"] b
+{
+	background: #cf3a2a;
+	color: #fff3f0;
+}
+
+/* of several maps only the picked one says why: the others keep to a line */
+.legend section:not(.open) .verdicts .row
+{
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+/* the race of a map: a row for each bot */
+.race
+{
+	display: grid;
+	gap: 8px;
+	padding-top: 6px;
+	border-top: 1px solid color-mix(in srgb, var(--hud) 25%, transparent);
+	list-style: none;
+}
+
+.race li
+{
+	display: grid;
+	grid-template-columns: 24px 1fr auto auto;
+	gap: 8px;
+	align-items: start;
+}
+
+.race .words
+{
+	display: grid;
+	min-width: 0;
+	line-height: 1.3;
+}
+
+.race b
+{
+	color: #f4eede;
+	font: 700 0.82rem/1.3 var(--legend);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.race .headline
+{
+	font-size: 0.84rem;
+}
+
+.race .detail
+{
+	color: color-mix(in srgb, var(--hud) 70%, #8d8678);
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.race .detail:empty, .legend section:not(.open) .race .detail
+{
+	display: none;
+}
+
+.race .sign
+{
+	width: 24px;
+	height: 24px;
+	filter: drop-shadow(0 0 4px var(--ball));
+}
+
+.race .place
+{
+	min-width: 1ch;
+	color: var(--ball);
+	font: 800 1.3rem/1 var(--legend);
+	text-align: right;
+}
+
+/* a ring of light spreads from a map as a card goes into it or comes
+   out */
+.pulse
+{
+	position: absolute;
+	z-index: 1;
+	width: 130px;
+	height: 130px;
+	border: 5px solid var(--go);
+	border-radius: 50%;
+	background: radial-gradient(circle,
+		color-mix(in srgb, var(--go) 55%, transparent),
+		color-mix(in srgb, var(--go) 12%, transparent) 60%, transparent 70%);
+	box-shadow: 0 0 28px 4px var(--go), inset 0 0 22px var(--go);
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* the keys on the screen: every map at once, and one more map */
+.dock
+{
+	position: absolute;
+	right: 20px;
+	bottom: 20px;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 6px;
+}
+
+.dock button
+{
+	padding: 6px 11px 5px;
+	border: 1px solid color-mix(in srgb, var(--hud) 55%, transparent);
+	border-radius: 3px;
+	background: color-mix(in srgb, var(--screen) 82%, transparent);
+	color: var(--hud);
+	font: 600 0.74rem/1.2 var(--legend);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.dock button:hover
+{
+	border-color: var(--hud);
+}
+
+.dock button[aria-pressed="true"]
+{
+	border-color: var(--go);
+	background: var(--go);
+	color: #1e1408;
+}
+
+.dock button[hidden]
+{
+	display: none;
+}
+
+/* while a card is carried, the key for every map is a place to drop */
+body.dragging .dock #all
+{
+	padding: 14px 20px 13px;
+	border-style: dashed;
+	border-width: 2px;
+}
+
+.dock #all.drop
+{
+	border-color: var(--go);
+	background: color-mix(in srgb, var(--go) 22%, var(--screen));
+	color: var(--go);
+}
+
+/* the words that follow a carried card: what letting go here would do */
+.offer
+{
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 11;
+	margin: 0;
+	padding: 5px 10px 4px;
+	border-radius: 3px;
+	background: var(--go);
+	color: #1e1408;
+	font: 700 0.74rem/1.2 var(--legend);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+	pointer-events: none;
+}
+
+.offer[hidden]
+{
+	display: none;
+}
+
+/* the hint keeps to the part of the screen the words leave free */
+.hint
+{
+	position: absolute;
+	top: 24px;
+	left: calc(50% + var(--left, 0px) / 2);
+	z-index: 1;
+	transform: translateX(-50%);
+	max-width: min(calc(88% - var(--left, 0px)), 52ch);
+	padding: 7px 16px 6px;
+	border: 1px solid color-mix(in srgb, var(--hud) 55%, transparent);
+	background: color-mix(in srgb, var(--screen) 84%, transparent);
+	color: var(--hud);
+	font: 500 1.02rem/1.3 var(--legend);
+	letter-spacing: 0.03em;
+	text-align: center;
+	pointer-events: none;
+}
+
+.hint.refusal
+{
+	border-color: var(--alarm);
+	color: var(--alarm);
+}
+
+/* the output file, over the right of the screen */
+.hexview
+{
+	position: absolute;
+	top: 9px;
+	right: 9px;
+	bottom: 9px;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	max-width: min(78%, 46ch);
+	padding: 16px 18px 12px;
+	border-left: 1px solid color-mix(in srgb, var(--hud) 45%, transparent);
+	border-radius: 0 12px 12px 0;
+	background: color-mix(in srgb, var(--screen) 93%, transparent);
+	color: var(--hud);
+	font: 0.9rem/1.25 ui-monospace, "Cascadia Mono", Menlo, Consolas,
+		monospace;
+	overflow: auto;
+}
+
+.hexview .rows
+{
+	margin-bottom: 1.25em;
+	letter-spacing: 0.22em;
+	white-space: nowrap;
+}
+
+.hexview i
+{
+	font-style: normal;
+	cursor: default;
+}
+
+.hexview i:hover
+{
+	background: var(--hud);
+	color: var(--screen);
+}
+
+.hexview i[data-digit="F"]
+{
+	color: var(--chip);
+}
+
+.hexview .line
+{
+	display: grid;
+	grid-template-columns: 4.6em 1fr;
+	align-items: baseline;
+}
+
+.hexview .line span
+{
+	opacity: 0.6;
+	font-family: var(--legend);
+	font-size: 0.78rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.hexview code
+{
+	font: inherit;
+	overflow-wrap: anywhere;
+}
+
+.hexview .decode
+{
+	margin-top: auto;
+	padding-top: 8px;
+	border-top: 1px solid color-mix(in srgb, var(--hud) 35%, transparent);
+	font: 500 0.86rem/1.3 var(--legend);
+	letter-spacing: 0.03em;
+}
+
+.no-webgl
+{
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	display: grid;
+	place-content: center;
+	max-width: 44ch;
+	margin: auto;
+	color: var(--hud);
+	text-align: center;
+}
+
+/* the keys of a tape deck: race again, a step back, play, a step on, then
+   the whole show as a slider, where it is in words, and the speed */
+.transport
+{
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 8px 8px;
+	border-radius: 5px;
+	background: var(--case-lo);
+	box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+.transport button:not(.go)
+{
+	display: grid;
+	place-content: center;
+	width: 38px;
+	height: 29px;
+	padding: 0;
+}
+
+.transport svg
+{
+	width: 15px;
+	height: 15px;
+	fill: currentColor;
+}
+
+.transport input[type="range"]
+{
+	flex: 1;
+	min-width: 80px;
+	height: 29px;
+	margin: 0 8px;
+	background: none;
+	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+/* the track fills as the show goes on, with a notch where the map is done
+   and the race starts */
+.transport input[type="range"]::-webkit-slider-runnable-track
+{
+	height: 8px;
+	border-radius: 2px;
+	background:
+		linear-gradient(var(--key-ink), var(--key-ink))
+			var(--notch, 0%) 0 / 2px 100% no-repeat,
+		linear-gradient(90deg, var(--go) var(--done, 0%),
+			var(--tube) var(--done, 0%));
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.transport input[type="range"]::-moz-range-track
+{
+	height: 8px;
+	border-radius: 2px;
+	background:
+		linear-gradient(var(--key-ink), var(--key-ink))
+			var(--notch, 0%) 0 / 2px 100% no-repeat,
+		linear-gradient(90deg, var(--go) var(--done, 0%),
+			var(--tube) var(--done, 0%));
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.transport input[type="range"]::-webkit-slider-thumb
+{
+	width: 14px;
+	height: 22px;
+	margin-top: -7px;
+	border: 0;
+	border-radius: 2px;
+	background: linear-gradient(var(--key-hi), var(--key) 45%);
+	box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+.transport input[type="range"]::-moz-range-thumb
+{
+	width: 14px;
+	height: 22px;
+	border: 0;
+	border-radius: 2px;
+	background: linear-gradient(var(--key-hi), var(--key) 45%);
+	box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+.transport input[type="range"]:disabled
+{
+	opacity: 0.4;
+	cursor: default;
+}
+
+.transport .where
+{
+	display: grid;
+	min-width: 132px;
+	color: var(--ink);
+	font: 600 0.72rem/1.25 var(--legend);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.transport .where span
+{
+	color: var(--ink-2);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+.side
+{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-height: 0;
+}
+
+.reader
+{
+	border-radius: 8px;
+	background: var(--tube);
+	box-shadow: 0 0 0 2px var(--case-lo), 0 2px 0 3px var(--case-hi);
+	color: var(--glow);
+}
+
+/* a bot is its sign, lit in the colour of its place on the screen */
+.sign
+{
+	display: block;
+	width: 28px;
+	height: 28px;
+}
+
+.sign path
+{
+	fill: none;
+	stroke: var(--ball, #8d8678);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* how a card stands against the subject: a word, and a colour for the eye */
+.mark
+{
+	display: inline-block;
+	padding: 2px 6px 1px;
+	border-radius: 2px;
+	background: #2f8f55;
+	color: #f2fff5;
+	font: 700 0.62rem/1.3 var(--legend);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.mark[data-mark="partly"]
+{
+	background: #e2a51b;
+	color: #241a02;
+}
+
+.mark[data-mark="fails"]
+{
+	background: #cf3a2a;
+	color: #fff3f0;
+}
+
+/* ---- one card in full, under the race */
+
+.reader
+{
+	display: grid;
+	align-content: start;
+	gap: 7px;
+	min-height: 0;
+	padding: 10px 12px 0;
+	overflow-y: auto;
+	color: #d9d3c3;
+	font-size: 0.92rem;
+	line-height: 1.4;
+}
+
+/* how the card works, step by step; the step being done is lit */
+.reader .steps
+{
+	display: grid;
+	gap: 2px;
+	margin: 2px 0 0;
+	padding: 6px 0 0;
+	border-top: 1px solid rgba(255, 182, 72, 0.25);
+	list-style: none;
+	counter-reset: step;
+	font-size: 0.86rem;
+	line-height: 1.35;
+}
+
+.reader .steps li
+{
+	position: relative;
+	padding: 3px 6px 3px 26px;
+	border-left: 2px solid transparent;
+	border-radius: 0 3px 3px 0;
+	color: #b3ad9e;
+	counter-increment: step;
+}
+
+.reader .steps li::before
+{
+	content: counter(step);
+	position: absolute;
+	left: 7px;
+	color: var(--glow-2);
+	font: 700 0.76rem/1.6 var(--legend);
+}
+
+.reader .steps li.lit
+{
+	border-left-color: var(--go);
+	background: color-mix(in srgb, var(--go) 16%, transparent);
+	color: #fff6e4;
+}
+
+.reader .steps li.lit::before
+{
+	color: var(--go);
+}
+
+/* the keys of the card stay in reach while its steps scroll */
+.reader .turn
+{
+	position: sticky;
+	bottom: 0;
+	padding: 6px 0 12px;
+	background: var(--tube);
+}
+
+.reader .kind
+{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-bottom: 6px;
+	border-bottom: 1px solid rgba(255, 182, 72, 0.4);
+	color: var(--glow);
+	font: 700 0.78rem/1 var(--legend);
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.reader .mark
+{
+	letter-spacing: 0.08em;
+}
+
+.reader h2
+{
+	color: #f4eede;
+	font: 700 1.05rem/1.2 var(--legend);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.reader .text
+{
+	min-height: 0;
+}
+
+.reader .verdict
+{
+	min-height: 2.8em;
+	color: var(--glow);
+}
+
+.reader .turn
+{
+	display: grid;
+	grid-template-columns: 38px 1fr 38px;
+	gap: 6px;
+	padding-top: 2px;
+}
+
+.reader .turn button:not(.go)
+{
+	padding-inline: 0;
+	font-size: 1.1rem;
+	line-height: 1;
+}
+
+/* ---- the bottom of the casing: the rack of cards */
+
+.bottom
+{
+	border-top: 2px solid var(--case-lo);
+	box-shadow: inset 0 1px 0 var(--case-hi);
+	padding: 9px 18px 12px;
+}
+
+/* three trays side by side. Each takes the room its cards ask for; when the
+   rack is too narrow for all of them, each shelf scrolls on its own. */
+.drawer
+{
+	position: relative;
+}
+
+.rack
+{
+	position: relative;
+	display: flex;
+	justify-content: center;
+	gap: 26px;
+}
+
+/* the key that unfolds the rack, at its top right corner */
+.rack .all
+{
+	position: absolute;
+	top: -3px;
+	right: 0;
+	z-index: 3;
+	padding: 3px 9px 2px;
+	border: 0;
+	border-radius: 3px;
+	background: var(--key);
+	color: var(--key-ink);
+	font: 600 0.68rem/1.3 var(--legend);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.rack .all:hover
+{
+	filter: brightness(1.2);
+}
+
+/* unfolded: every card of every tray, over the lower part of the screen.
+   The rack keeps its place in the page, so nothing else moves. */
+.drawer.open
+{
+	height: var(--closed-high);
+}
+
+.drawer.open .rack
+{
+	position: absolute;
+	right: -18px;
+	bottom: -12px;
+	left: -18px;
+	z-index: 6;
+	align-items: flex-start;
+	max-height: 76vh;
+	padding: 34px 18px 12px;
+	border-top: 2px solid var(--case-lo);
+	background: var(--case);
+	box-shadow: inset 0 1px 0 var(--case-hi), 0 -20px 44px rgba(0, 0, 0, 0.55);
+	overflow-y: auto;
+}
+
+.drawer.open .all
+{
+	top: 9px;
+	right: 18px;
+	background: var(--go);
+	color: #1e1408;
+}
+
+/* each tray as wide as its share of the cards */
+.drawer.open .tray
+{
+	flex: var(--cards) 1 0;
+	min-width: 140px;
+}
+
+/* a tape is wider than a unit, so the maps get more room per card */
+.drawer.open .tray[data-tray="map"]
+{
+	flex-grow: calc(var(--cards) * 1.34);
+}
+
+.drawer.open .cards
+{
+	flex-wrap: wrap;
+	overflow: visible;
+}
+
+.drawer.open .scroll
+{
+	display: none !important;
+}
+
+/* a card being carried to the screen: the unfolded rack lets it through */
+body.dragging .drawer.open .rack
+{
+	opacity: 0.2;
+	pointer-events: none;
+}
+
+.tray
+{
+	display: flex;
+	flex-direction: column;
+	flex: 0 1 auto;
+	/* a tray of a few cards shows them all; a big one keeps room for three */
+	min-width: calc(min(var(--cards, 3), 3) * 127px);
+}
+
+.tray h2
+{
+	margin-bottom: 7px;
+	color: var(--ink-2);
+	font: 700 0.72rem/1 var(--legend);
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.tray .count
+{
+	margin-left: 4px;
+	padding: 1px 5px 0;
+	border-radius: 2px;
+	background: var(--case-lo);
+	color: var(--ink);
+	letter-spacing: 0.04em;
+}
+
+.tray.wanted h2
+{
+	color: var(--wanted);
+}
+
+.tray.wanted h2::after
+{
+	content: " \2193";
+	display: inline-block;
+	animation: nudge 1.1s ease-in-out infinite;
+}
+
+@keyframes nudge
+{
+	50% { transform: translateY(4px); }
+}
+
+.shelf
+{
+	position: relative;
+	min-width: 0;
+}
+
+.cards
+{
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	/* room for the "?" that sticks out of the last card */
+	padding: 6px 8px 6px 2px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.cards::-webkit-scrollbar
+{
+	display: none;
+}
+
+/* the arrows of a shelf: only there when cards are out of sight that way */
+.shelf .scroll
+{
+	position: absolute;
+	top: 6px;
+	bottom: 6px;
+	z-index: 2;
+	width: 26px;
+	padding: 0;
+	border: 0;
+	background: var(--go);
+	color: #1e1408;
+	font: 800 1.3rem/1 var(--legend);
+	cursor: pointer;
+}
+
+.shelf .scroll[data-scroll="-1"]
+{
+	left: 0;
+	border-radius: 3px 0 0 3px;
+	box-shadow: 8px 0 10px -2px var(--case);
+}
+
+.shelf .scroll[data-scroll="1"]
+{
+	right: 0;
+	border-radius: 0 3px 3px 0;
+	box-shadow: -8px 0 10px -2px var(--case);
+}
+
+/* one place on a shelf: the card, and the "?" that tells about it */
+.place
+{
+	position: relative;
+	flex: none;
+}
+
+.about
+{
+	position: absolute;
+	top: -5px;
+	right: -5px;
+	z-index: 1;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 2px solid var(--case);
+	border-radius: 50%;
+	background: var(--key-ink);
+	color: var(--key);
+	font: 800 0.78rem/1 var(--legend);
+	cursor: pointer;
+}
+
+.about:hover
+{
+	background: var(--go);
+}
+
+.place[data-kind="chip"] .about
+{
+	right: 2px;
+}
+
+/* every card: a dark shell, a picture, a name with a lamp before it */
+.card
+{
+	position: relative;
+	display: grid;
+	gap: 5px;
+	border: 0;
+	background: var(--shell);
+	color: var(--shell-ink);
+	box-shadow: 0 4px 0 rgba(0, 0, 0, 0.5);
+	cursor: grab;
+	/* a finger moving sideways scrolls the shelf; moving up lifts the card */
+	touch-action: pan-x;
+	user-select: none;
+}
+
+.card:hover
+{
+	transform: translateY(-3px);
+	box-shadow: 0 7px 0 rgba(0, 0, 0, 0.4);
+}
+
+.card .picture
+{
+	display: grid;
+	place-content: center;
+	background: var(--screen);
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.9);
+}
+
+.card .name
+{
+	font: 600 0.72rem/1.25 var(--legend);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-align: left;
+}
+
+.card .name::before
+{
+	content: "";
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	margin-right: 6px;
+	border-radius: 50%;
+	background: #7b7366;
+}
+
+/* a card that is on the screen has left the rack: its place is greyed
+   out. Pressing it there takes the card off the screen again. */
+.card[aria-pressed="true"]
+{
+	transform: translateY(4px);
+	box-shadow: 0 0 0 rgba(0, 0, 0, 0.5);
+	filter: grayscale(1) brightness(0.82);
+	opacity: 0.45;
+}
+
+.card[aria-pressed="true"]:hover, .card[aria-pressed="true"]:focus-visible
+{
+	transform: translateY(4px);
+	opacity: 0.8;
+}
+
+/* a map is a tape: a paper label with the stripes, a window on the maze */
+.card[data-kind="map"]
+{
+	width: 146px;
+	padding: 6px 6px 21px;
+	border-radius: 5px;
+	background:
+		radial-gradient(circle at 13% calc(100% - 10px), #0b0a10 0 3px,
+			transparent 3.5px),
+		radial-gradient(circle at 87% calc(100% - 10px), #0b0a10 0 3px,
+			transparent 3.5px),
+		var(--shell);
+}
+
+.card[data-kind="map"] .name
+{
+	order: -1;
+	min-height: 4.2em;
+	padding: 13px 22px 4px 7px;
+	border-radius: 2px;
+	background: linear-gradient(var(--stripe-1) 0 3px, var(--stripe-2) 3px 6px,
+		var(--stripe-3) 6px 9px, var(--label) 9px);
+	color: var(--label-ink);
+}
+
+.card[data-kind="map"] .picture
+{
+	height: 46px;
+	border-radius: 3px;
+}
+
+.card svg
+{
+	width: 60px;
+	height: 40px;
+}
+
+.card path
+{
+	fill: none;
+	stroke: var(--wall);
+	stroke-width: 0.22;
+	stroke-linecap: round;
+}
+
+/* a bot is a unit: a block with its corners cut and its light in a well */
+.card[data-kind="bot"]
+{
+	width: 112px;
+	padding: 10px 9px 9px;
+	clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px,
+		100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%,
+		0 calc(100% - 11px), 0 11px);
+}
+
+.card[data-kind="bot"] .picture
+{
+	height: 56px;
+	border-radius: 3px;
+}
+
+.card[data-kind="bot"] .sign
+{
+	width: 38px;
+	height: 38px;
+}
+
+/* the sign keeps its own stroke, not the one of a map's picture */
+.card .sign path
+{
+	stroke: var(--ball, #8d8678);
+	stroke-width: 2;
+}
+
+.card[data-kind="bot"][aria-pressed="true"] .sign
+{
+	filter: drop-shadow(0 0 5px var(--ball));
+}
+
+.card[data-kind="bot"] .name
+{
+	min-height: 2.5em;
+	padding-right: 12px;
+	padding: 0 3px;
+}
+
+/* the mark sits in a corner of the picture */
+.card .mark
+{
+	position: absolute;
+}
+
+/* on a tape: along the bottom edge, between the two holes */
+.card[data-kind="map"] .mark
+{
+	bottom: 3px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.card[data-kind="bot"] .mark, .card[data-kind="chip"] .mark
+{
+	position: static;
+	justify-self: start;
+}
+
+.card[data-kind="bot"] .mark
+{
+	margin: 0 3px 2px;
+}
+
+.card[data-kind="chip"] .mark
+{
+	justify-self: center;
+}
+
+/* the 42 is a chip: a black body with a row of legs on each side */
+.card[data-kind="chip"]
+{
+	width: 96px;
+	margin: 0 8px;
+	padding: 12px 8px 8px;
+	border-radius: 3px;
+	background:
+		radial-gradient(circle at 50% 0, var(--case) 0 6px, transparent 6.5px),
+		#19181c;
+	box-shadow: inset 0 0 0 1px #45434a, 0 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+.card[data-kind="chip"]::before, .card[data-kind="chip"]::after
+{
+	content: "";
+	position: absolute;
+	top: 9px;
+	bottom: 9px;
+	width: 7px;
+	background: repeating-linear-gradient(#a9a290 0 6px, transparent 6px 12px);
+}
+
+.card[data-kind="chip"]::before
+{
+	left: -7px;
+}
+
+.card[data-kind="chip"]::after
+{
+	right: -7px;
+}
+
+.card[data-kind="chip"] .picture
+{
+	height: 50px;
+	background: none;
+	box-shadow: none;
+}
+
+/* a chip's sign is drawn in the colour the 42 has on the screen */
+.card[data-kind="chip"]
+{
+	--ball: var(--chip);
+}
+
+.card[data-kind="chip"] .sign
+{
+	width: 34px;
+	height: 34px;
+}
+
+.card .stamp
+{
+	color: var(--chip);
+	font: 800 2rem/1 var(--legend);
+	letter-spacing: 0.04em;
+}
+
+.card[data-kind="chip"] .name
+{
+	text-align: center;
+}
+
+/* the card in the hand while it is dragged: lifted off the rack, with
+   the page far below it */
+.card-ghost
+{
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 10;
+	pointer-events: none;
+	filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.55));
+	will-change: transform;
+}
+
+.card-ghost:hover, .card-fly .card:hover
+{
+	transform: none;
+}
+
+/* a card in flight between the rack and the screen */
+.card-fly
+{
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 9;
+	pointer-events: none;
+	will-change: transform;
+}
+
+.card-fly .card
+{
+	filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.5));
+	will-change: transform, opacity;
+}
+
+/* the place of a card that is in the hand or in flight: an empty well */
+.card.away
+{
+	opacity: 0.16;
+	box-shadow: none;
+	transform: none;
+}
+
+/* a card that came back to the rack is seen to land */
+.card.landed
+{
+	animation: card-land 260ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes card-land
+{
+	from
+	{
+		transform: translateY(-9px) scale(1.04);
+	}
+}
+
+body.dragging, body.dragging .card
+{
+	cursor: grabbing;
+}
+
+/* ---- the welcome card */
+
+dialog
+{
+	max-width: min(92vw, 42ch);
+	padding: 22px 26px 24px;
+	border: 2px solid var(--case-lo);
+	border-radius: 8px;
+	background: var(--case);
+	color: var(--ink);
+	box-shadow: 0 0 0 1px var(--case-hi), 0 22px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* the box a visitor's own output file goes in */
+.file-box
+{
+	max-width: min(94vw, 62ch);
+}
+
+.file-box textarea
+{
+	display: block;
+	width: 100%;
+	margin: 10px 0 8px;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: 4px;
+	background: var(--tube);
+	color: var(--glow);
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
+	font: 0.86rem/1.25 ui-monospace, Menlo, Consolas, monospace;
+	letter-spacing: 0.12em;
+	resize: vertical;
+}
+
+.file-box input[type="file"]
+{
+	max-width: 100%;
+	font: inherit;
+	font-size: 0.86rem;
+}
+
+.file-box .refused
+{
+	min-height: 1.4em;
+	margin-top: 8px;
+	color: var(--alarm);
+	font-weight: 600;
+}
+
+/* what was found in a visitor's code */
+.code-box
+{
+	max-width: min(94vw, 70ch);
+	max-height: 90vh;
+	overflow-y: auto;
+}
+
+.report
+{
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(26ch, 1fr));
+	gap: 10px;
+	margin: 6px 0 12px;
+}
+
+.report section
+{
+	padding: 9px 11px 10px;
+	border-radius: 5px;
+	background: var(--tube);
+	color: #d9d3c3;
+	font-size: 0.9rem;
+	line-height: 1.35;
+}
+
+.report h3
+{
+	color: var(--glow);
+	font: 700 0.72rem/1.2 var(--legend);
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.report .headline
+{
+	margin: 4px 0 2px;
+	color: #f4eede;
+	font: 700 1.02rem/1.2 var(--legend);
+	letter-spacing: 0.04em;
+}
+
+.report [data-grade="none"] .headline
+{
+	color: #a39d8e;
+}
+
+.report .grade
+{
+	color: var(--glow);
+}
+
+.report ul
+{
+	margin: 6px 0 0;
+	padding-left: 1.1em;
+}
+
+.report li b
+{
+	font-weight: 600;
+	color: #f4eede;
+}
+
+.report button
+{
+	margin-top: 8px;
+	padding: 6px 10px 5px;
+	border: 0;
+	border-radius: 3px;
+	background: linear-gradient(#ffa040, var(--go) 45%);
+	color: #1e1408;
+	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.6);
+	font: 600 0.74rem/1.2 var(--legend);
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.report .caution
+{
+	grid-column: 1 / -1;
+	color: var(--ink-2);
+	font-size: 0.88rem;
+}
+
+dialog::backdrop
+{
+	background: rgba(5, 4, 9, 0.62);
+}
+
+dialog .stripes
+{
+	margin: 0 0 14px 6px;
+}
+
+dialog h2
+{
+	margin-bottom: 8px;
+	font: 800 1.5rem/1.1 var(--legend);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+dialog ol
+{
+	margin: 12px 0 12px 1.3em;
+	font-weight: 600;
+}
+
+dialog li + li
+{
+	margin-top: 4px;
+}
+
+dialog form
+{
+	display: flex;
+	gap: 10px;
+	margin-top: 20px;
+}
+
+dialog form button
+{
+	padding: 9px 16px 8px;
+}
+
+dialog form button.go
+{
+	padding-inline: 30px;
+}
+
+/* ---- the settings: every option is a button that shows what it gives */
+
+/* the box sits at the side and does not dim the page, so the screen can be
+   watched while its colours change */
+#settings-box
+{
+	max-width: min(94vw, 372px);
+	margin: 74px 18px auto auto;
+}
+
+#settings-box::backdrop
+{
+	background: transparent;
+}
+
+.settings
+{
+	display: grid;
+	gap: 16px;
+	margin-top: 14px;
+}
+
+.settings fieldset
+{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.settings legend
+{
+	padding: 0 0 7px;
+	color: var(--ink-2);
+	font: 700 0.72rem/1 var(--legend);
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+/* the colours inside an option are its own; its name keeps the colour of
+   the box it sits in */
+.settings button
+{
+	display: grid;
+	justify-items: center;
+	gap: 5px;
+	padding: 5px 5px 4px;
+	border: 2px solid transparent;
+	border-radius: 5px;
+	background: none;
+	color: inherit;
+	font: 600 0.72rem/1.2 var(--legend);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.settings button:hover
+{
+	border-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.settings button[aria-pressed="true"]
+{
+	border-color: var(--go);
+}
+
+.settings .sample
+{
+	position: relative;
+	display: block;
+	width: 84px;
+	height: 54px;
+	border-radius: 3px;
+}
+
+/* a palette: its floor and grid, its frame, a wall and two of its bots */
+.settings [data-set="palette"] .sample
+{
+	border: 2px solid var(--frame);
+	background:
+		linear-gradient(var(--wall), var(--wall)) 16px 12px / 44px 3px no-repeat,
+		linear-gradient(var(--wall), var(--wall)) 57px 12px / 3px 26px no-repeat,
+		linear-gradient(var(--chip), var(--chip)) 16px 32px / 12px 10px no-repeat,
+		repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 10px),
+		repeating-linear-gradient(var(--grid) 0 1px, transparent 1px 10px),
+		var(--screen);
+}
+
+.settings [data-set="palette"] .sample i
+{
+	position: absolute;
+	top: 22px;
+	left: 24px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--bot-1);
+	box-shadow: 0 0 6px var(--bot-1);
+}
+
+.settings [data-set="palette"] .sample i + i
+{
+	left: 40px;
+	background: var(--bot-2);
+	box-shadow: 0 0 6px var(--bot-2);
+}
+
+/* a casing: its plastic, its keys, its print */
+.settings [data-set="casing"] .sample
+{
+	border: 2px solid var(--case-lo);
+	background:
+		linear-gradient(var(--key), var(--key)) 10px 30px / 18px 10px no-repeat,
+		linear-gradient(var(--key), var(--key)) 32px 30px / 18px 10px no-repeat,
+		linear-gradient(var(--go), var(--go)) 54px 30px / 18px 10px no-repeat,
+		linear-gradient(var(--ink), var(--ink)) 10px 12px / 40px 4px no-repeat,
+		var(--case);
+}
+
+.settings [data-set="casing"] .sample i
+{
+	display: none;
+}
+
+/* on or off: two plain keys */
+.settings [data-set="scanlines"] .sample, .settings [data-set="hints"] .sample
+{
+	display: none;
+}
+
+.settings [data-set="scanlines"], .settings [data-set="hints"]
+{
+	min-width: 64px;
+	padding: 8px 12px 7px;
+	border-color: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.settings [data-set="scanlines"][aria-pressed="true"],
+.settings [data-set="hints"][aria-pressed="true"]
+{
+	background: var(--go);
+	color: #1e1408;
+}
+
+/* ---- small screens */
+
+@media (max-width: 900px)
+{
+	/* the page scrolls: screen, keys, card, rack */
+	html, body
+	{
+		height: auto;
+	}
+
+	body
+	{
+		display: block;
+		overflow: auto;
+	}
+
+	.brand p
+	{
+		display: none;
+	}
+
+	.stage
+	{
+		grid-template-columns: minmax(0, 1fr);
+		padding: 10px;
+	}
+
+	/* the words about the maps go under the picture */
+	.monitor canvas
+	{
+		height: 56vh;
+		min-height: 300px;
+	}
+
+	.legend
+	{
+		position: static;
+		width: auto;
+		max-height: 38vh;
+		margin-top: 9px;
+		padding: 0;
+	}
+
+	.transport
+	{
+		flex-wrap: wrap;
+	}
+
+	.transport input[type="range"]
+	{
+		order: 9;
+		flex-basis: 100%;
+		margin: 4px 2px 0;
+	}
+
+	.transport .where
+	{
+		flex: 1;
+		min-width: 0;
+	}
+
+
+	.bottom
+	{
+		position: sticky;
+		bottom: 0;
+		z-index: 3;
+		background: var(--case);
+		padding: 8px 10px 10px;
+	}
+
+	/* the whole rack is one row a finger moves sideways: every tray is as
+	   wide as its cards, so no shelf needs its own arrows */
+	.rack
+	{
+		justify-content: flex-start;
+		gap: 18px;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.tray
+	{
+		flex: none;
+	}
+
+	.cards
+	{
+		overflow-x: visible;
+	}
+
+	.drawer.open .rack
+	{
+		flex-direction: column;
+		right: -10px;
+		bottom: -10px;
+		left: -10px;
+		padding: 10px;
+		overflow-x: hidden;
+	}
+
+	.rack .all
+	{
+		position: sticky;
+		left: 0;
+		order: -1;
+		align-self: center;
+	}
+
+	#settings-box
+	{
+		margin: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+	.tray.wanted h2::after
+	{
+		animation: none;
+	}
+
+	.card:hover
+	{
+		transform: none;
+	}
+
+	.card.landed
+	{
+		animation: none;
+	}
+}
