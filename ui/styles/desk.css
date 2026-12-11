@@ -1055,6 +1055,9 @@ body.dragging .dock #all
 .reader
 {
 	display: grid;
+	/* every line as high as its words: in a low window the card scrolls,
+	   and no line is squeezed under the next */
+	grid-auto-rows: max-content;
 	align-content: start;
 	gap: 7px;
 	min-height: 0;
@@ -1143,11 +1146,6 @@ body.dragging .dock #all
 	font: 700 1.05rem/1.2 var(--legend);
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
-}
-
-.reader .text
-{
-	min-height: 0;
 }
 
 .reader .verdict

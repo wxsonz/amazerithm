@@ -162,9 +162,29 @@ test("an empty screen asks for a map and refuses a bot in words",
 	assert.equal(await pressed("bot.breadth"), false);
 });
 
-test("reader B4: the ? of a card tells about it without loading it, and"
-	+ " its Load button loads it", { skip }, async () =>
+test("reader B4, B6: the ? of a card tells about it without loading it,"
+	+ " and its Load button loads it; in a low window its words keep"
+	+ " their room and the card scrolls", { skip }, async () =>
 {
+	/* every line of the reader keeps its own height: none is squeezed
+	   under the next when the window is too low for the card */
+	const squeezed = `[...document.querySelectorAll("#reader > *")]
+		.filter((one) => one.scrollHeight > one.clientHeight + 1)
+		.map((one) => one.className)`;
+
+	await cdp!.click(`[data-about="bot.astar"]`);
+	await cdp!.wait_for(`document.querySelector("#reader h2").textContent
+		=== "A*"`);
+	await cdp!.set_device_metrics(1280, 640);
+	await frames();
+	assert.deepEqual(await cdp!.evaluate<string[]>(squeezed), []);
+	assert.equal(await cdp!.evaluate(`(() =>
+	{
+		const reader = document.querySelector("#reader");
+		return reader.scrollHeight > reader.clientHeight;
+	})()`), true);
+	await cdp!.set_device_metrics(1400, 900);
+	await frames();
 	await cdp!.click(`[data-about="map.prim"]`);
 	await cdp!.wait_for(`document.querySelector("#reader h2").textContent
 		=== "Prim"`);

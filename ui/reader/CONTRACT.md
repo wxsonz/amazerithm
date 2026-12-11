@@ -28,6 +28,9 @@ Kind: shell (`reader_html` is core)
   in the order of the catalog; the lines being done right now are lit, and
   lighting them changes nothing else of the card (the lighting is in the
   smoke test).
+- **B6** When the window is too low for the card, then every line of it
+  keeps its room and the card scrolls: no line is squeezed under the next
+  (smoke test).
 - **B4** When the "?" of a card is pressed on the page, then the reader shows
   that card and the screen does not change; its Load button then loads it
   (smoke test).
