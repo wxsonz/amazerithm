@@ -1,6 +1,9 @@
 {
 	"name": "amazerithm",
 	"private": true,
+	"description": "Watch mazes being drawn, then race the ways to solve them.",
+	"license": "MIT",
+	"repository": "github:wxsonz/amazerithm",
 	"type": "module",
 	"engines": {
 		"node": ">=26"
